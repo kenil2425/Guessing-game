@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guessing Game</title>
+
+<style>
+  body{
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg,#da1a1a,#4f20c5);
+    height: 100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+  }
+
+  .game{
+    background: rgba(0,0,0,0.3);
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    font-size: larger;
+  }
+
+  input{
+    padding:10px;
+    width:80%;
+    border:none;
+    border-radius:8px;
+    margin:10px 0;
+    font-size:16px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  }
+
+  button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#00c853;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+  }
+
+  button:hover{
+    background:#00a843;
+  }
+
+  .msg{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+  }
+
+  .score{
+    margin-top:10px;
+    font-size:20px;
+    color:yellow;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="game">
+  <h2>🎯 Number Guessing Game</h2>
+  <p>Guess number between <b>1 - 100</b></p>
+
+  <input type="number" id="guess" placeholder="Enter number">
+  <br>
+  <button onclick="checkGuess()">Guess</button>
+
+  <div class="msg" id="message"></div>
+  <div class="score" id="score"></div>
+</div>
+
+<script>
+let randomNumber = Math.floor(Math.random()*100) + 1;
+let attempts = 0;
+
+function checkGuess(){
+  let userGuess = Number(document.getElementById("guess").value);
+  attempts++;
+
+  if(userGuess < 1 || userGuess > 100){
+    document.getElementById("message").innerText = "Enter number between 1-100";
+    return;
+  }
+
+  if(userGuess > randomNumber){
+    document.getElementById("message").innerText =
+    "📉 Generated number is LESS than " + userGuess;
+  }
+  else if(userGuess < randomNumber){
+    document.getElementById("message").innerText =
+    "📈 Generated number is GREATER than " + userGuess;
+  }
+  else{
+    let score = 100 - attempts;
+    if(score < 0) score = 0;
+
+    document.getElementById("message").innerText =
+    "🎉 Correct! You guessed the number " + randomNumber;
+
+    document.getElementById("score").innerText =
+    "Your Score: " + score + " (Attempts: "+attempts+")";
+  }
+}
+</script>
+
+</body>
+</html>
